@@ -38,7 +38,7 @@
 {% endif %}
 <nav class="site-nav" aria-label="{% if current_language == 'vi' %}Điều hướng chính{% else %}Primary navigation{% endif %}">
   <div class="site-container nav-inner">
-    <a class="site-brand" href="{{ home_url | relative_url }}" aria-label="Tran Quoc Dang — {{ home_label }}">
+    <a class="site-brand" href="{{ home_url | relative_url }}" aria-label="Tran Quoc Dang: {{ home_label }}">
       <span class="brand-mark" aria-hidden="true">TQD/</span>
       <span class="brand-name">Tran Quoc Dang</span>
     </a>
@@ -57,7 +57,7 @@
       <a href="{{ home_url | append: '#background' | relative_url }}">{{ background_label }}</a>
       <a href="{{ profile_url | relative_url }}"{% if page.url == profile_url %} aria-current="page"{% endif %}>{{ profile_label }}</a>
       <a href="{{ home_url | append: '#contact' | relative_url }}">{{ contact_label }}</a>
-      <a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
       <a class="language-switch" href="{{ language_url | relative_url }}" lang="{{ language_code }}" aria-label="{% if current_language == 'vi' %}Switch to English{% else %}Chuyển sang tiếng Việt{% endif %}">{{ language_label }}</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
         <span class="theme-symbol" aria-hidden="true">◐</span>

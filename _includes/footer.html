@@ -42,7 +42,7 @@
     <div class="footer-bottom">
       <p>&copy; {{ "now" | date: "%Y" }} Tran Quoc Dang.</p>
       {% if site.cloudflare_web_analytics_token != "" %}<p>{% if current_language == 'vi' %}Phân tích truy cập qua Cloudflare Web Analytics.{% else %}Site analytics by Cloudflare Web Analytics.{% endif %}</p>{% endif %}
-      <a href="#top">{% if current_language == 'vi' %}Lên đầu trang ↑{% else %}Back to top ↑{% endif %}</a>
+      <a href="#top">{% if current_language == 'vi' %}Lên đầu trang{% else %}Back to top{% endif %}</a>
     </div>
   </div>
 </footer>

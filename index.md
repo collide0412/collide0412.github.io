@@ -11,45 +11,43 @@ image: /assets/images/social-card.png
 <section class="hero-section" aria-labelledby="hero-title">
   <div class="site-container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Personal portfolio</p>
       <h1 id="hero-title">Tran Quoc Dang</h1>
-      <p class="hero-role">Master's student in Information and Communication Engineering</p>
-      <p class="hero-summary">I am a master's student at Chungbuk National University. My work focuses on network measurement, packet analysis, and machine-learning methods for intrusion detection.</p>
+      <p class="hero-summary">Master’s student in Information and Communication Engineering at Chungbuk National University.</p>
       <div class="hero-actions">
         <a class="button-link button-link-primary" href="#work">Selected work</a>
         <a class="button-link button-link-secondary" href="{{ '/research/' | relative_url }}">Research</a>
         <a class="button-link button-link-secondary" href="#web-projects">Projects</a>
       </div>
       <ul class="profile-links" aria-label="Professional links">
-        <li><a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://scholar.google.com/citations?user=AITJapYAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=AITJapYAAAAJ&amp;hl=en">Google Scholar</a></li>
         <li><a href="mailto:{{ site.email }}">Email</a></li>
       </ul>
     </div>
 
     <aside class="focus-panel" aria-labelledby="focus-title">
-      <p class="panel-label" id="focus-title">Current work</p>
+      <h2 class="panel-label" id="focus-title">Current work</h2>
       <ul class="focus-list">
         <li>
           <span class="focus-index" aria-hidden="true">01</span>
           <div>
             <strong>Cross-dataset intrusion detection</strong>
-            <p>Evaluating how models behave across network environments and dataset shifts.</p>
+            <p>Evaluating model behavior across network environments and dataset shifts.</p>
           </div>
         </li>
         <li>
           <span class="focus-index" aria-hidden="true">02</span>
           <div>
             <strong>Packet and traffic analysis</strong>
-            <p>Building research tooling around packet captures, flow boundaries, and dataset quality.</p>
+            <p>Building tools to parse PCAPs, extract flow features, and assess dataset quality.</p>
           </div>
         </li>
         <li>
           <span class="focus-index" aria-hidden="true">03</span>
           <div>
             <strong>Network measurement</strong>
-            <p>Studying throughput, latency, jitter, packet loss, and transport behavior on Linux.</p>
+            <p>Measuring throughput, latency, jitter, packet loss, and transport behavior on Linux.</p>
           </div>
         </li>
       </ul>
@@ -61,8 +59,7 @@ image: /assets/images/social-card.png
   <div class="site-container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Web applications</p>
-        <h2 id="web-projects-title">Projects</h2>
+        <h2 id="web-projects-title">Web projects</h2>
       </div>
       <p>A web project I contributed to.</p>
     </div>
@@ -71,11 +68,11 @@ image: /assets/images/social-card.png
     <div class="project-grid web-project-grid">
       {% for project in web_projects %}
       <article class="project-card project-card-showcase">
+        <h3>{{ project.title }}</h3>
         <div class="project-meta">
           <span>{{ project.category }}</span>
           <span>{{ project.status }}</span>
         </div>
-        <h3>{{ project.title }}</h3>
         <p>{{ project.summary }}</p>
         {% if project.technologies %}
         <ul class="tag-list" aria-label="Technologies used">
@@ -84,7 +81,7 @@ image: /assets/images/social-card.png
           {% endfor %}
         </ul>
         {% endif %}
-        <a class="button-link button-link-primary" href="{{ project.live_url | relative_url }}">View project <span aria-hidden="true">↗</span></a>
+        <a class="button-link button-link-primary" href="{{ project.live_url | relative_url }}">View project</a>
       </article>
       {% endfor %}
     </div>
@@ -95,7 +92,6 @@ image: /assets/images/social-card.png
   <div class="site-container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Projects</p>
         <h2 id="work-title">Selected work</h2>
       </div>
       <p>Research and engineering projects.</p>
@@ -105,11 +101,11 @@ image: /assets/images/social-card.png
     <div class="project-grid">
       {% for project in featured_projects limit:4 %}
       <article class="project-card">
+        <h3>{{ project.title }}</h3>
         <div class="project-meta">
           <span>{{ project.category }}</span>
           <span>{{ project.status }}</span>
         </div>
-        <h3>{{ project.title }}</h3>
         <p>{{ project.summary }}</p>
         {% if project.technologies %}
         <ul class="tag-list" aria-label="Technologies used">
@@ -119,22 +115,21 @@ image: /assets/images/social-card.png
         </ul>
         {% endif %}
         {% if project.repository_url %}
-        <a class="text-link" href="{{ project.repository_url }}">View repository <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="{{ project.repository_url }}">View repository</a>
         {% endif %}
         {% if project.live_url %}
-        <a class="text-link" href="{{ project.live_url | relative_url }}">Open live site <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="{{ project.live_url | relative_url }}">Open live site</a>
         {% endif %}
       </article>
       {% endfor %}
     </div>
-    <p class="section-action"><a class="text-link" href="{{ '/portfolio/' | relative_url }}">View the full technical profile →</a></p>
+    <p class="section-action"><a class="text-link" href="{{ '/portfolio/' | relative_url }}">View the full technical profile</a></p>
   </div>
 </section>
 
 <section class="section-block section-tinted" id="about" aria-labelledby="about-title">
   <div class="site-container two-column">
     <div>
-      <p class="eyebrow">About</p>
       <h2 id="about-title">About me</h2>
     </div>
     <div class="prose-stack">
@@ -148,7 +143,6 @@ image: /assets/images/social-card.png
   <div class="site-container">
     <div class="section-heading compact-heading">
       <div>
-        <p class="eyebrow">Technical areas</p>
         <h2 id="capabilities-title">Technical skills</h2>
       </div>
     </div>
@@ -173,7 +167,6 @@ image: /assets/images/social-card.png
   <div class="site-container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Background</p>
         <h2 id="background-title">Research, industry, and education</h2>
       </div>
       <p>Where I have studied and worked.</p>
@@ -183,12 +176,12 @@ image: /assets/images/social-card.png
         <h3 class="subsection-title">Experience</h3>
         <ol class="timeline">
           <li class="timeline-item">
-            <div class="item-meta"><span>Mar 2025–present</span><span>South Korea</span></div>
+            <div class="item-meta"><span>Mar 2025 to present</span><span>South Korea</span></div>
             <h4>Graduate Student Researcher</h4>
             <p>EASW Lab, Chungbuk National University</p>
           </li>
           <li class="timeline-item">
-            <div class="item-meta"><span>Mar–Sep 2023</span><span>Vietnam</span></div>
+            <div class="item-meta"><span>Mar to Sep 2023</span><span>Vietnam</span></div>
             <h4>Data Engineer Intern</h4>
             <p>Viettel IDC</p>
           </li>
@@ -198,32 +191,31 @@ image: /assets/images/social-card.png
         <h3 class="subsection-title">Education</h3>
         <ol class="timeline">
           <li class="timeline-item">
-            <div class="item-meta"><span>Mar 2025–present</span></div>
-            <h4>Master's studies, Information and Communication Engineering</h4>
+            <div class="item-meta"><span>Mar 2025 to present</span></div>
+            <h4>Master’s studies, Information and Communication Engineering</h4>
             <p>Chungbuk National University</p>
           </li>
           <li class="timeline-item">
-            <div class="item-meta"><span>Oct 2020–Aug 2024</span></div>
-            <h4>Bachelor's studies, Informatics and Computer Engineering</h4>
+            <div class="item-meta"><span>Oct 2020 to Aug 2024</span></div>
+            <h4>Bachelor’s studies, Informatics and Computer Engineering</h4>
             <p>VNU International School</p>
           </li>
         </ol>
       </div>
     </div>
-    <p class="section-action"><a class="text-link" href="{{ '/portfolio/' | relative_url }}">Open full background and skills →</a></p>
+    <p class="section-action"><a class="text-link" href="{{ '/portfolio/' | relative_url }}">Open full background and skills</a></p>
   </div>
 </section>
 
 <section class="contact-section" id="contact" aria-labelledby="contact-title">
   <div class="site-container contact-grid">
     <div>
-      <p class="eyebrow">Contact</p>
       <h2 id="contact-title">Get in touch</h2>
       <p>For work or collaboration inquiries, email is the best way to reach me.</p>
     </div>
     <div class="contact-actions">
       <a class="button-link button-link-primary" href="mailto:{{ site.email }}">Email Tran Quoc Dang</a>
-      <a class="text-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn profile <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn profile</a>
     </div>
   </div>
 </section>

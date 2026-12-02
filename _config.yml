@@ -20,7 +20,7 @@ cloudflare_web_analytics_token: "3e4081d4aa214170a95bc756ccc7a3c4"
 markdown: kramdown
 sass:
   sass_dir: _sass
-  style: compressed
+  style: expanded
 plugins:
   - jekyll-sitemap
 

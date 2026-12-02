@@ -10,6 +10,11 @@ _site/
 
 # Local MCP configuration
 /.mcp.json
+mcp.json
+
+# Local agent installations and generated audit state
+/.agents/
+/.hallmark/
 
 ### Ruby ###
 *.gem
@@ -24,8 +29,34 @@ _site/
 /test/version_tmp/
 /tmp/
 
-# Used by dotenv library to load environment variables.
-# .env
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+!.envrc.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+**/secrets/
+**/credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.tmp
+*.log
 
 # Ignore Byebug command history file.
 .byebug_history
