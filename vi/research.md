@@ -8,7 +8,13 @@ permalink: /vi/research/
 image: /assets/images/social-card.png
 ---
 
-<section class="content-section" aria-labelledby="publications-title">
+<nav class="section-nav" aria-label="Các mục nghiên cứu">
+  <a href="#publications">Bài báo</a>
+  <a href="#current-directions">Hướng nghiên cứu</a>
+  <a href="#course-projects">Đồ án</a>
+</nav>
+
+<section id="publications" class="content-section" aria-labelledby="publications-title">
   <header class="section-heading">
     <div>
       <h2 id="publications-title">Bài báo</h2>
@@ -19,7 +25,7 @@ image: /assets/images/social-card.png
   <div class="research-list">
     <article class="research-item">
       <header>
-        <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=AITJapYAAAAJ&amp;citation_for_view=AITJapYAAAAJ:u-x6o8ySG0sC">A Configurable Rule-Based Platform for Attack-Triggered PCAP Segmentation and Session-Level Multi-Protocol Feature Extraction</a></h3>
+        <h3 lang="en"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=AITJapYAAAAJ&amp;citation_for_view=AITJapYAAAAJ:u-x6o8ySG0sC">A Configurable Rule-Based Platform for Attack-Triggered PCAP Segmentation and Session-Level Multi-Protocol Feature Extraction</a></h3>
         <p class="project-meta">Applied Sciences, 16(21), 10907 (2026)</p>
       </header>
       <p>E Choi, SM Heo, DT Anh, J Heo, TQ Dang và M Choi.</p>
@@ -27,7 +33,7 @@ image: /assets/images/social-card.png
 
     <article class="research-item">
       <header>
-        <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=AITJapYAAAAJ&amp;citation_for_view=AITJapYAAAAJ:u5HHmVD_uO8C">A Deep Learning-Based Mapping Application for Satellite Imagery</a></h3>
+        <h3 lang="en"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=AITJapYAAAAJ&amp;citation_for_view=AITJapYAAAAJ:u5HHmVD_uO8C">A Deep Learning-Based Mapping Application for Satellite Imagery</a></h3>
         <p class="project-meta">한국콘텐츠학회 종합학술대회 논문집, 307-308 (2025)</p>
       </header>
       <p>DT Anh, E Choi, TQ Dang và M Choi.</p>
@@ -35,7 +41,7 @@ image: /assets/images/social-card.png
   </div>
 </section>
 
-<section class="content-section" aria-labelledby="current-directions-title">
+<section id="current-directions" class="content-section" aria-labelledby="current-directions-title">
   <header class="section-heading">
     <div>
       <h2 id="current-directions-title">Hướng nghiên cứu</h2>
@@ -46,19 +52,20 @@ image: /assets/images/social-card.png
   <div class="research-list">
     {% for project in site.data.projects %}
       {% if project.featured %}
-      <article class="research-item">
+      <article id="project-{{ project.title | slugify }}" class="research-item">
         <header>
           <h3>{{ project.title_vi | default: project.title }}</h3>
           <p class="project-meta"><span>{{ project.category_vi | default: project.category }}</span><span>{{ project.status_vi | default: project.status }}</span></p>
         </header>
         <p>{{ project.summary_vi | default: project.summary }}</p>
+        {% if project.approach_vi %}<p><strong>Cách thực hiện</strong> · {{ project.approach_vi }}</p>{% endif %}
       </article>
       {% endif %}
     {% endfor %}
   </div>
 </section>
 
-<section class="content-section" aria-labelledby="course-projects-title">
+<section id="course-projects" class="content-section" aria-labelledby="course-projects-title">
   <header class="section-heading">
     <div>
       <h2 id="course-projects-title">Đồ án</h2>

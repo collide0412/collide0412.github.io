@@ -8,6 +8,7 @@
   summary_vi: Kiểm thử mô hình phát hiện DDoS dùng XGBoost trên hai bộ dữ liệu CIC-IDS-2017 và CIC-IDS-2018.
   problem: Models trained on one intrusion-detection dataset may not transfer cleanly to traffic collected in another environment.
   approach: Evaluate out-of-distribution behavior, concept drift, false-positive-aware thresholds, and reduced feature sets across the two datasets.
+  approach_vi: Đánh giá mô hình khi phân phối dữ liệu thay đổi, thử các ngưỡng phát hiện có tính đến cảnh báo nhầm và so sánh các tập đặc trưng rút gọn trên hai bộ dữ liệu.
   technologies:
     - Python
     - XGBoost
@@ -25,6 +26,7 @@
   summary_vi: Phân đoạn tệp PCAP và theo dõi vị trí byte để phục vụ trích xuất đặc trưng luồng mạng.
   problem: Arbitrary capture splits can lose the protocol context needed by later processing stages.
   approach: Track offsets and protocol boundaries while preparing capture segments for network-flow feature extraction.
+  approach_vi: Theo dõi vị trí byte và ranh giới giao thức khi chia tệp để giữ ngữ cảnh cho bước trích xuất đặc trưng luồng mạng.
   technologies:
     - PCAP
     - Packet processing
@@ -41,6 +43,7 @@
   summary_vi: So sánh hiệu năng xử lý gói tin của libpcap, libtrace, Scapy, PcapPlusPlus và PF_RING.
   problem: Packet-capture libraries expose different APIs and execution trade-offs that require a consistent comparison.
   approach: Exercise libpcap, libtrace, Scapy, PcapPlusPlus, and PF_RING while measuring runtime and packet-processing throughput.
+  approach_vi: Chạy thử từng thư viện và đo thời gian chạy và thông lượng xử lý gói tin.
   technologies:
     - libpcap
     - libtrace
@@ -59,6 +62,7 @@
   summary_vi: Công cụ socket trên Linux để đo thông lượng, độ trễ, jitter, mất gói và truyền lại.
   problem: TCP and UDP experiments need protocol-aware measurements beyond aggregate transfer speed.
   approach: Combine TCP_INFO instrumentation with UDP sequence tracking, acknowledgements, and checksum verification in C and C++ tools.
+  approach_vi: Dùng TCP_INFO để theo dõi TCP. Với UDP, công cụ viết bằng C và C++ theo dõi số thứ tự gói tin, xác nhận và kiểm tra checksum.
   technologies:
     - C
     - C++
@@ -107,5 +111,5 @@
   technologies:
     - Web development
     - Startup project
-  live_url: /farmera-web/
+  live_url: https://collide0412.github.io/farmera-web/
   featured: false

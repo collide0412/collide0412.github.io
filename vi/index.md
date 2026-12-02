@@ -8,126 +8,7 @@ permalink: /vi/
 image: /assets/images/social-card.png
 ---
 
-<section class="hero-section" aria-labelledby="hero-title">
-  <div class="site-container hero-grid">
-    <div class="hero-copy">
-      <h1 id="hero-title">Tran Quoc Dang</h1>
-      <p class="hero-summary">Học viên cao học ngành Kỹ thuật Thông tin và Truyền thông tại Đại học Quốc gia Chungbuk.</p>
-      <div class="hero-actions">
-        <a class="button-link button-link-primary" href="#work">Dự án tiêu biểu</a>
-        <a class="button-link button-link-secondary" href="{{ '/vi/research/' | relative_url }}">Nghiên cứu</a>
-        <a class="button-link button-link-secondary" href="#web-projects">Dự án</a>
-      </div>
-      <ul class="profile-links" aria-label="Liên kết cá nhân">
-        <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></li>
-        <li><a href="https://scholar.google.com/citations?user=AITJapYAAAAJ&amp;hl=vi">Google Scholar</a></li>
-        <li><a href="mailto:{{ site.email }}">Email</a></li>
-      </ul>
-    </div>
-
-    <aside class="focus-panel" aria-labelledby="focus-title">
-      <h2 class="panel-label" id="focus-title">Đang thực hiện</h2>
-      <ul class="focus-list">
-        <li>
-          <span class="focus-index" aria-hidden="true">01</span>
-          <div>
-            <strong>Phát hiện xâm nhập trên nhiều bộ dữ liệu</strong>
-            <p>Đánh giá mô hình trên CIC-IDS-2017 và CIC-IDS-2018.</p>
-          </div>
-        </li>
-        <li>
-          <span class="focus-index" aria-hidden="true">02</span>
-          <div>
-            <strong>Phân tích gói tin</strong>
-            <p>Xây dựng công cụ xử lý PCAP, trích xuất đặc trưng luồng và đánh giá chất lượng tập dữ liệu.</p>
-          </div>
-        </li>
-        <li>
-          <span class="focus-index" aria-hidden="true">03</span>
-          <div>
-            <strong>Đo lường mạng</strong>
-            <p>Đo thông lượng, độ trễ, jitter và mất gói trên Linux.</p>
-          </div>
-        </li>
-      </ul>
-    </aside>
-  </div>
-</section>
-
-<section class="section-block section-tinted web-projects-section" id="web-projects" aria-labelledby="web-projects-title">
-  <div class="site-container">
-    <div class="section-heading">
-      <div>
-        <h2 id="web-projects-title">Dự án web</h2>
-      </div>
-      <p>Một số dự án web và kỹ thuật tôi đã tham gia.</p>
-    </div>
-
-    {% assign web_projects = site.data.projects | where_exp: "project", "project.live_url" %}
-    <div class="project-grid web-project-grid">
-      {% for project in web_projects %}
-      <article class="project-card project-card-showcase">
-        <h3>{{ project.title_vi | default: project.title }}</h3>
-        <div class="project-meta">
-          <span>{{ project.category_vi | default: project.category }}</span>
-          <span>{{ project.status_vi | default: project.status }}</span>
-        </div>
-        <p>{{ project.summary_vi | default: project.summary }}</p>
-        {% if project.technologies %}
-        <ul class="tag-list" aria-label="Công nghệ sử dụng">
-          {% for technology in project.technologies %}
-          <li>{{ technology }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        <a class="button-link button-link-primary" href="{{ project.live_url | relative_url }}">Xem dự án</a>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section-block" id="work" aria-labelledby="work-title">
-  <div class="site-container">
-    <div class="section-heading">
-      <div>
-        <h2 id="work-title">Nghiên cứu và kỹ thuật</h2>
-      </div>
-      <p>Các dự án tôi đang thực hiện và đã tham gia.</p>
-    </div>
-
-    {% assign featured_projects = site.data.projects | where: "featured", true %}
-    <div class="project-grid">
-      {% for project in featured_projects limit:4 %}
-      <article class="project-card">
-        <h3>{{ project.title_vi | default: project.title }}</h3>
-        <div class="project-meta">
-          <span>{{ project.category_vi | default: project.category }}</span>
-          <span>{{ project.status_vi | default: project.status }}</span>
-        </div>
-        <p>{{ project.summary_vi | default: project.summary }}</p>
-        {% if project.technologies %}
-        <ul class="tag-list" aria-label="Công nghệ sử dụng">
-          {% for technology in project.technologies limit:5 %}
-          <li>{{ technology }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        {% if project.repository_url %}
-        <a class="text-link" href="{{ project.repository_url }}">Mã nguồn</a>
-        {% endif %}
-        {% if project.live_url %}
-        <a class="text-link" href="{{ project.live_url | relative_url }}">Mở website</a>
-        {% endif %}
-      </article>
-      {% endfor %}
-    </div>
-    <p class="section-action"><a class="text-link" href="{{ '/vi/portfolio/' | relative_url }}">Xem hồ sơ và kỹ năng</a></p>
-  </div>
-</section>
-
-<section class="section-block section-tinted" id="about" aria-labelledby="about-title">
+<section class="section-block" id="about" aria-labelledby="about-title">
   <div class="site-container two-column">
     <div>
       <h2 id="about-title">Về tôi</h2>
@@ -213,7 +94,7 @@ image: /assets/images/social-card.png
       <p>Liên hệ với tôi qua email nếu bạn muốn trao đổi về công việc hoặc hợp tác.</p>
     </div>
     <div class="contact-actions">
-      <a class="button-link button-link-primary" href="mailto:{{ site.email }}">Email cho Tran Quoc Dang</a>
+      <a class="button-link button-link-primary" href="mailto:{{ site.email }}">Gửi email cho Đăng</a>
       <a class="text-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
     </div>
   </div>

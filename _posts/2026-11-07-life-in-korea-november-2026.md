@@ -10,6 +10,14 @@ tags: [South Korea, Cheongju, Chungbuk National University, Master's Journey, Li
 reading_time: "9 phút đọc"
 ---
 
+<details class="article-contents" markdown="1">
+<summary>Mục lục bài viết</summary>
+
+* Mục lục
+{:toc}
+
+</details>
+
 ## Một nơi mình từng nghĩ sẽ chỉ đi ngang qua
 
 Tháng 11 năm 2026, mình vẫn đang sống ở Cheongju và theo học chương trình thạc sĩ ngành Information and Communication Engineering tại Chungbuk National University. Có những buổi sáng, mình đi qua những đoạn đường quen thuộc trong khuôn viên trường mà không còn phải nghĩ xem nên rẽ ở đâu. Những hàng cây đổi màu theo mùa, những tòa nhà đã từng xa lạ, quán ăn mình biết giờ mở cửa và những gương mặt chỉ cần nhìn thấy từ xa cũng nhận ra.

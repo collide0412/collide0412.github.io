@@ -1,68 +1,55 @@
 {% assign current_language = page.lang | default: 'en' %}
 {% if current_language == 'vi' %}
-  {% assign home_url = '/vi/' %}
-  {% assign research_url = '/vi/research/' %}
-  {% assign writing_url = '/vi/blog/' %}
-  {% assign profile_url = '/vi/portfolio/' %}
-  {% assign language_url = page.translation_url | default: '/' %}
-  {% assign language_label = 'English' %}
-  {% assign language_code = 'en' %}
+  {% assign prefix = '/vi' %}
+  {% assign name = 'Trần Quốc Đăng' %}
+  {% assign lang_label = 'English' %}
+  {% assign target_lang = 'en' %}
   {% assign home_label = 'Trang chủ' %}
-  {% assign work_label = 'Dự án' %}
   {% assign research_label = 'Nghiên cứu' %}
-  {% assign writing_label = 'Bài viết' %}
-  {% assign background_label = 'Kinh nghiệm' %}
   {% assign profile_label = 'Hồ sơ' %}
+  {% assign writing_label = 'Bài viết' %}
   {% assign contact_label = 'Liên hệ' %}
-  {% assign open_menu_label = 'Mở menu' %}
-  {% assign close_menu_label = 'Đóng menu' %}
+  {% assign open_label = 'Mở menu' %}
+  {% assign close_label = 'Đóng menu' %}
   {% assign theme_label = 'Giao diện tối' %}
+  {% assign language_url = page.translation_url | default: '/' %}
 {% else %}
-  {% assign home_url = '/' %}
-  {% assign research_url = '/research/' %}
-  {% assign writing_url = '/blog/' %}
-  {% assign profile_url = '/portfolio/' %}
-  {% assign language_url = page.translation_url | default: '/vi/' %}
-  {% assign language_label = 'Tiếng Việt' %}
-  {% assign language_code = 'vi' %}
+  {% assign prefix = '' %}
+  {% assign name = 'Tran Quoc Dang' %}
+  {% assign lang_label = 'Tiếng Việt' %}
+  {% assign target_lang = 'vi' %}
   {% assign home_label = 'Home' %}
-  {% assign work_label = 'Work' %}
   {% assign research_label = 'Research' %}
-  {% assign writing_label = 'Writing' %}
-  {% assign background_label = 'Background' %}
   {% assign profile_label = 'Profile' %}
+  {% assign writing_label = 'Writing' %}
   {% assign contact_label = 'Contact' %}
-  {% assign open_menu_label = 'Open navigation' %}
-  {% assign close_menu_label = 'Close navigation' %}
+  {% assign open_label = 'Open navigation' %}
+  {% assign close_label = 'Close navigation' %}
   {% assign theme_label = 'Dark theme' %}
+  {% assign language_url = page.translation_url | default: '/vi/' %}
 {% endif %}
+{% assign home_url = prefix | append: '/' %}
+{% assign research_url = prefix | append: '/research/' %}
+{% assign profile_url = prefix | append: '/portfolio/' %}
+{% assign writing_url = prefix | append: '/blog/' %}
 <nav class="site-nav" aria-label="{% if current_language == 'vi' %}Điều hướng chính{% else %}Primary navigation{% endif %}">
   <div class="site-container nav-inner">
-    <a class="site-brand" href="{{ home_url | relative_url }}" aria-label="Tran Quoc Dang: {{ home_label }}">
-      <span class="brand-mark" aria-hidden="true">TQD/</span>
-      <span class="brand-name">Tran Quoc Dang</span>
+    <a class="site-brand" href="{{ home_url | relative_url }}" aria-label="tqd. {{ name }} · {{ home_label }}"{% if page.url == home_url %} aria-current="page"{% endif %}>
+      <span class="brand-mark" aria-hidden="true">tqd<span>.</span></span>
+      <span class="brand-name">{{ name }}</span>
     </a>
-
-    <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-open-label="{{ open_menu_label }}" data-close-label="{{ close_menu_label }}">
-      <span class="sr-only">{{ open_menu_label }}</span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
+    <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-open-label="{{ open_label }}" data-close-label="{{ close_label }}">
+      <span class="sr-only">{{ open_label }}</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
-
     <div class="nav-menu" id="nav-menu">
-      <a href="{{ home_url | append: '#work' | relative_url }}">{{ work_label }}</a>
       <a href="{{ research_url | relative_url }}"{% if page.url == research_url %} aria-current="page"{% endif %}>{{ research_label }}</a>
-      <a href="{{ writing_url | relative_url }}"{% if page.url == writing_url %} aria-current="page"{% endif %}>{{ writing_label }}</a>
-      <a href="{{ home_url | append: '#background' | relative_url }}">{{ background_label }}</a>
       <a href="{{ profile_url | relative_url }}"{% if page.url == profile_url %} aria-current="page"{% endif %}>{{ profile_label }}</a>
+      <a href="{{ writing_url | relative_url }}"{% if page.url == writing_url %} aria-current="page"{% elsif page.layout == 'post' %} aria-current="true"{% endif %}>{{ writing_label }}</a>
       <a href="{{ home_url | append: '#contact' | relative_url }}">{{ contact_label }}</a>
-      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
-      <a class="language-switch" href="{{ language_url | relative_url }}" lang="{{ language_code }}" aria-label="{% if current_language == 'vi' %}Switch to English{% else %}Chuyển sang tiếng Việt{% endif %}">{{ language_label }}</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-        <span class="theme-symbol" aria-hidden="true">◐</span>
-        <span class="theme-label" data-label-en="Dark theme" data-label-vi="Giao diện tối">{{ theme_label }}</span>
-      </button>
+    </div>
+    <div class="nav-tools">
+      <a class="language-switch" href="{{ language_url | relative_url }}" lang="{{ target_lang }}" hreflang="{{ target_lang }}">{% if page.layout == 'post' %}{% if target_lang == 'en' %}English blog{% else %}Blog tiếng Việt{% endif %}{% else %}{{ lang_label }}{% endif %}</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="{{ theme_label }}" title="{{ theme_label }}" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">◐</span></button>
     </div>
   </div>
 </nav>

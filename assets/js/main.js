@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
+  root.classList.replace('no-js', 'js');
   const themeToggle = document.getElementById('theme-toggle');
-  const themeLabel = themeToggle?.querySelector('.theme-label');
   const navToggle = document.querySelector('.nav-toggle');
   const navMenu = document.getElementById('nav-menu');
 
@@ -22,10 +22,9 @@
   };
 
   const updateThemeControl = () => {
-    if (!themeToggle || !themeLabel) return;
+    if (!themeToggle) return;
     const isDark = root.dataset.theme === 'dark';
     themeToggle.setAttribute('aria-pressed', String(isDark));
-    themeLabel.textContent = root.lang === 'vi' ? themeLabel.dataset.labelVi : themeLabel.dataset.labelEn;
   };
 
   updateThemeControl();
@@ -70,7 +69,14 @@
     }
   });
 
+  const nav = navToggle?.closest('nav');
+  const dismissOutside = (event) => {
+    if (navMenu?.classList.contains('is-open') && !nav.contains(event.target)) closeMenu();
+  };
+  document.addEventListener('focusin', dismissOutside);
+  document.addEventListener('click', dismissOutside);
+
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 1024) closeMenu();
+    if (window.innerWidth > 800) closeMenu();
   });
 })();

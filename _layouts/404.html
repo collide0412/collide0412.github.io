@@ -3,8 +3,13 @@ layout: default
 ---
 <section class="not-found" aria-labelledby="not-found-title">
   <div class="site-container">
+    <p class="error-code">404</p>
     <h1 id="not-found-title">Page not found</h1>
     <p>The address may be outdated or the page may have moved.</p>
-    <a class="button-link button-link-primary" href="{{ '/' | relative_url }}">Return home</a>
+    <p lang="vi">Không tìm thấy trang ở địa chỉ này.</p>
+    <div class="hero-actions">
+      <a class="button-link button-link-primary" href="{{ '/' | relative_url }}">Return home</a>
+      <a class="button-link button-link-secondary" lang="vi" href="{{ '/vi/' | relative_url }}">Về trang chủ</a>
+    </div>
   </div>
 </section>

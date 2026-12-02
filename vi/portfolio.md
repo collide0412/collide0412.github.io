@@ -3,7 +3,7 @@ layout: page
 title: Hồ sơ cá nhân
 lang: vi
 translation_url: /portfolio/
-description: Học vấn, kinh nghiệm, kỹ năng và các dự án của Tran Quoc Dang.
+description: Học vấn, kinh nghiệm, kỹ năng và các dự án của Trần Quốc Đăng.
 permalink: /vi/portfolio/
 image: /assets/images/social-card.png
 ---

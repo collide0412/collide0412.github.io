@@ -14,7 +14,7 @@
   <div class="site-container">
     <div class="footer-grid">
       <div>
-        <p class="footer-title">Tran Quoc Dang</p>
+        <p class="footer-title">{% if current_language == 'vi' %}Trần Quốc Đăng{% else %}Tran Quoc Dang{% endif %}</p>
         {% if current_language == 'vi' %}
         <p class="footer-copy">Học viên cao học tại Đại học Quốc gia Chungbuk.</p>
         {% else %}
@@ -33,7 +33,8 @@
       <div>
         <p class="footer-label">{% if current_language == 'vi' %}Kết nối{% else %}Connect{% endif %}</p>
         <ul class="footer-links">
-          <li><a href="mailto:{{ site.email }}">Email: {{ site.email }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="https://scholar.google.com/citations?user=AITJapYAAAAJ&amp;hl={{ current_language }}">Google Scholar</a></li>
           <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></li>
         </ul>

@@ -37,6 +37,7 @@ defaults:
       layout: page
 
 exclude:
+  - DESIGN.md
   - Gemfile
   - Gemfile.lock
   - node_modules

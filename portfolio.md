@@ -1,6 +1,6 @@
 ---
 layout: portfolio
-title: Portfolio
+title: Profile
 lang: en
 translation_url: /vi/portfolio/
 description: Education, experience, skills, and projects from Tran Quoc Dang.
