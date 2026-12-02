@@ -21,6 +21,7 @@ image: /assets/images/social-card.png
       <ul class="profile-links" aria-label="Professional links">
         <li><a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a></li>
         <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=AITJapYAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></li>
         <li><a href="mailto:{{ site.email }}">Email</a></li>
       </ul>
     </div>
