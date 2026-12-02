@@ -8,7 +8,7 @@ permalink: /vi/portfolio/
 image: /assets/images/social-card.png
 ---
 
-<nav class="section-nav" aria-label="Các phần trong hồ sơ">
+<nav class="section-nav profile-index" aria-label="Các phần trong hồ sơ">
   <a href="#education">Học vấn</a>
   <a href="#experience">Kinh nghiệm</a>
   <a href="#skills">Kỹ năng</a>
@@ -127,7 +127,7 @@ image: /assets/images/social-card.png
     </article>
     {% endfor %}
   </div>
-  <p><a href="{{ '/vi/research/' | relative_url }}">Xem các bài báo và hướng nghiên cứu</a></p>
+  <p class="section-action"><a class="text-link" href="{{ '/vi/research/' | relative_url }}">Xem các bài báo và hướng nghiên cứu</a></p>
 </section>
 
 <section id="certificates" class="content-section" aria-labelledby="certificates-title">
@@ -147,7 +147,7 @@ image: /assets/images/social-card.png
   </header>
   <p>Liên hệ với tôi qua email nếu bạn muốn trao đổi về công việc hoặc hợp tác.</p>
   <ul class="contact-list">
-    <li><a class="text-link" href="mailto:{{ site.email }}">Email</a> {{ site.email }}</li>
+    <li><a class="text-link" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
     <li><a class="text-link" href="https://github.com/{{ site.github_username }}">GitHub</a></li>
     <li><a class="text-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></li>
   </ul>

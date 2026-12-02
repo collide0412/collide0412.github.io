@@ -9,7 +9,7 @@ layout: default
       <p class="lede">My education, experience, technical skills, and projects.</p>
     </header>
 
-  <nav class="section-nav" aria-label="Portfolio sections">
+  <nav class="section-nav profile-index" aria-label="Portfolio sections">
     <a href="#education">Education</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
@@ -185,7 +185,7 @@ layout: default
       {% endfor %}
     </div>
 
-    <p><a href="{{ '/research/' | relative_url }}">See publications and research</a></p>
+    <p class="section-action"><a class="text-link" href="{{ '/research/' | relative_url }}">See publications and research</a></p>
   </section>
 
   <section id="certificates" class="content-section" aria-labelledby="certificates-title">
@@ -219,7 +219,7 @@ layout: default
     </header>
     <p>Email is the simplest way to discuss research, engineering work, or collaboration.</p>
     <ul class="contact-list">
-      <li><a class="text-link" href="mailto:{{ site.email }}">Email</a> {{ site.email }}</li>
+      <li><a class="text-link" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
       <li><a class="text-link" href="https://github.com/{{ site.github_username }}">GitHub profile</a></li>
       <li><a class="text-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn profile</a></li>
     </ul>

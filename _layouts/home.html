@@ -7,19 +7,17 @@ layout: default
 {% if vi %}{% assign prefix = '/vi' %}{% endif %}
 <section class="hero-section" aria-labelledby="hero-title">
   <div class="site-container hero-grid">
-    <div class="hero-copy">
-      <p class="location"><span aria-hidden="true">⌖</span> {% if vi %}Cheongju, Hàn Quốc{% else %}Cheongju, South Korea{% endif %}</p>
+    <div class="hero-heading">
+      <p class="location">{% if vi %}Cheongju, Hàn Quốc{% else %}Cheongju, South Korea{% endif %}</p>
       <h1 id="hero-title">{% if vi %}Trần Quốc <em>Đăng</em>{% else %}Tran Quoc <em>Dang</em>{% endif %}</h1>
+    </div>
+    <div class="hero-copy">
       <p class="hero-summary">{% if vi %}Tôi là học viên cao học tại Đại học Quốc gia Chungbuk. Tôi nghiên cứu an toàn mạng, phân tích gói tin và đo hiệu năng mạng.{% else %}I’m a master’s student at Chungbuk National University. I study network security, analyze packet captures, and measure network performance.{% endif %}</p>
       <div class="hero-actions">
-        <a class="button-link button-link-primary" href="#work">{% if vi %}Xem dự án{% else %}Explore my work{% endif %} <span aria-hidden="true">↓</span></a>
-        <a class="button-link button-link-secondary" href="{{ prefix | append: '/research/' | relative_url }}">{% if vi %}Bài báo nghiên cứu{% else %}Publications{% endif %} <span aria-hidden="true">→</span></a>
+        <a class="button-link button-link-primary" href="{{ prefix | append: '/research/#publications' | relative_url }}">{% if vi %}Xem bài báo{% else %}Publications{% endif %}</a>
+        <a class="text-link" href="{{ prefix | append: '/portfolio/' | relative_url }}">{% if vi %}Xem hồ sơ{% else %}View profile{% endif %}<span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <figure class="hero-plate">
-      <img src="{{ '/assets/images/ethernet.webp' | relative_url }}" srcset="{{ '/assets/images/ethernet-small.webp' | relative_url }} 560w, {{ '/assets/images/ethernet.webp' | relative_url }} 1120w" sizes="(max-width: 720px) 92vw, (max-width: 1250px) 46vw, 560px" width="1120" height="747" fetchpriority="high" alt="">
-      <figcaption><span>{% if vi %}Mạng Ethernet{% else %}Twisted-pair Ethernet{% endif %}</span><span>RJ45</span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -36,7 +34,7 @@ layout: default
         <p class="entry-category">{% if vi %}{{ project.category_vi }}{% else %}{{ project.category }}{% endif %}</p>
         <h3><a href="{{ prefix | append: '/research/' | relative_url }}#project-{{ project.title | slugify }}">{% if vi %}{{ project.title_vi }}{% else %}{{ project.title }}{% endif %}</a></h3>
         <p class="entry-summary">{% if vi %}{{ project.summary_vi }}{% else %}{{ project.summary }}{% endif %}</p>
-        <span aria-hidden="true" class="entry-arrow">↗</span>
+        <span aria-hidden="true" class="entry-arrow">→</span>
       </article>
       {% endfor %}
     </div>
