@@ -1,28 +1,67 @@
-<nav class="site-nav" aria-label="Primary navigation">
+{% assign current_language = page.lang | default: 'en' %}
+{% if current_language == 'vi' %}
+  {% assign home_url = '/vi/' %}
+  {% assign research_url = '/vi/research/' %}
+  {% assign writing_url = '/vi/blog/' %}
+  {% assign profile_url = '/vi/portfolio/' %}
+  {% assign language_url = page.translation_url | default: '/' %}
+  {% assign language_label = 'English' %}
+  {% assign language_code = 'en' %}
+  {% assign home_label = 'Trang chủ' %}
+  {% assign work_label = 'Dự án' %}
+  {% assign research_label = 'Nghiên cứu' %}
+  {% assign writing_label = 'Bài viết' %}
+  {% assign background_label = 'Kinh nghiệm' %}
+  {% assign profile_label = 'Hồ sơ' %}
+  {% assign contact_label = 'Liên hệ' %}
+  {% assign open_menu_label = 'Mở menu' %}
+  {% assign close_menu_label = 'Đóng menu' %}
+  {% assign theme_label = 'Giao diện tối' %}
+{% else %}
+  {% assign home_url = '/' %}
+  {% assign research_url = '/research/' %}
+  {% assign writing_url = '/blog/' %}
+  {% assign profile_url = '/portfolio/' %}
+  {% assign language_url = page.translation_url | default: '/vi/' %}
+  {% assign language_label = 'Tiếng Việt' %}
+  {% assign language_code = 'vi' %}
+  {% assign home_label = 'Home' %}
+  {% assign work_label = 'Work' %}
+  {% assign research_label = 'Research' %}
+  {% assign writing_label = 'Writing' %}
+  {% assign background_label = 'Background' %}
+  {% assign profile_label = 'Profile' %}
+  {% assign contact_label = 'Contact' %}
+  {% assign open_menu_label = 'Open navigation' %}
+  {% assign close_menu_label = 'Close navigation' %}
+  {% assign theme_label = 'Dark theme' %}
+{% endif %}
+<nav class="site-nav" aria-label="{% if current_language == 'vi' %}Điều hướng chính{% else %}Primary navigation{% endif %}">
   <div class="site-container nav-inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Tran Quoc Dang, home">
+    <a class="site-brand" href="{{ home_url | relative_url }}" aria-label="Tran Quoc Dang — {{ home_label }}">
       <span class="brand-mark" aria-hidden="true">TQD/</span>
       <span class="brand-name">Tran Quoc Dang</span>
     </a>
 
-    <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
-      <span class="sr-only">Open navigation</span>
+    <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-open-label="{{ open_menu_label }}" data-close-label="{{ close_menu_label }}">
+      <span class="sr-only">{{ open_menu_label }}</span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
     </button>
 
     <div class="nav-menu" id="nav-menu">
-      <a href="{{ '/#work' | relative_url }}">Work</a>
-      <a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research</a>
-      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Writing</a>
-      <a href="{{ '/#background' | relative_url }}">Background</a>
-      <a href="{{ '/portfolio/' | relative_url }}"{% if page.url == '/portfolio/' %} aria-current="page"{% endif %}>Profile</a>
-      <a href="{{ '/#contact' | relative_url }}">Contact</a>
+      <a href="{{ home_url | append: '#work' | relative_url }}">{{ work_label }}</a>
+      <a href="{{ research_url | relative_url }}"{% if page.url == research_url %} aria-current="page"{% endif %}>{{ research_label }}</a>
+      <a href="{{ writing_url | relative_url }}"{% if page.url == writing_url %} aria-current="page"{% endif %}>{{ writing_label }}</a>
+      <a href="{{ home_url | append: '#background' | relative_url }}">{{ background_label }}</a>
+      <a href="{{ profile_url | relative_url }}"{% if page.url == profile_url %} aria-current="page"{% endif %}>{{ profile_label }}</a>
+      <a href="{{ home_url | append: '#contact' | relative_url }}">{{ contact_label }}</a>
       <a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="language-switch" href="{{ language_url | relative_url }}" lang="{{ language_code }}" aria-label="{% if current_language == 'vi' %}Switch to English{% else %}Chuyển sang tiếng Việt{% endif %}">{{ language_label }}</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
         <span class="theme-symbol" aria-hidden="true">◐</span>
-        <span class="theme-label">Dark theme</span>
+        <span class="theme-label" data-label-en="Dark theme" data-label-vi="Giao diện tối">{{ theme_label }}</span>
       </button>
     </div>
   </div>

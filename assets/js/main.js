@@ -25,7 +25,7 @@
     if (!themeToggle || !themeLabel) return;
     const isDark = root.dataset.theme === 'dark';
     themeToggle.setAttribute('aria-pressed', String(isDark));
-    themeLabel.textContent = 'Dark theme';
+    themeLabel.textContent = root.lang === 'vi' ? themeLabel.dataset.labelVi : themeLabel.dataset.labelEn;
   };
 
   updateThemeControl();
@@ -49,7 +49,7 @@
     if (!navToggle || !navMenu) return;
     navMenu.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.querySelector('.sr-only').textContent = 'Open navigation';
+    navToggle.querySelector('.sr-only').textContent = navToggle.dataset.openLabel;
     if (restoreFocus) navToggle.focus();
   };
 
@@ -57,7 +57,7 @@
     const willOpen = !navMenu.classList.contains('is-open');
     navMenu.classList.toggle('is-open', willOpen);
     navToggle.setAttribute('aria-expanded', String(willOpen));
-    navToggle.querySelector('.sr-only').textContent = willOpen ? 'Close navigation' : 'Open navigation';
+    navToggle.querySelector('.sr-only').textContent = willOpen ? navToggle.dataset.closeLabel : navToggle.dataset.openLabel;
   });
 
   navMenu?.querySelectorAll('a').forEach((link) => {
@@ -71,6 +71,6 @@
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeMenu();
+    if (window.innerWidth > 1024) closeMenu();
   });
 })();

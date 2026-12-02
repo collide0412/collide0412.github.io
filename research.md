@@ -1,7 +1,9 @@
 ---
 layout: page
 title: Research
-eyebrow: Research
+eyebrow: Publications and projects
+lang: en
+translation_url: /vi/research/
 description: Publications, current research directions in network security, packet processing, and network measurement, with notes on earlier course projects.
 permalink: /research/
 image: /assets/images/social-card.png
@@ -41,7 +43,7 @@ image: /assets/images/social-card.png
       <p class="eyebrow">In progress</p>
       <h2 id="current-directions-title">Current directions</h2>
     </div>
-    <p>These entries describe active research directions and engineering tooling. They are not presented as publications or completed findings.</p>
+    <p>Current projects in network measurement and traffic analysis.</p>
   </header>
 
   <div class="research-list">
@@ -54,7 +56,6 @@ image: /assets/images/social-card.png
         </header>
         <p>{{ project.summary }}</p>
         {% if project.approach %}<p><strong>Current approach:</strong> {{ project.approach }}</p>{% endif %}
-        {% if project.limitations %}<p><strong>Scope:</strong> {{ project.limitations }}</p>{% endif %}
       </article>
       {% endif %}
     {% endfor %}
@@ -67,7 +68,7 @@ image: /assets/images/social-card.png
       <p class="eyebrow">Earlier student work</p>
       <h2 id="course-projects-title">Course projects</h2>
     </div>
-    <p>These projects predate the current network-systems research and are listed as course work, not as published research.</p>
+    <p>Two projects completed during my undergraduate studies.</p>
   </header>
 
   <div class="research-list">
@@ -76,7 +77,7 @@ image: /assets/images/social-card.png
         <p class="project-meta">Earlier course project &middot; Team lead &middot; <time datetime="2022-10">October 2022</time> - <time datetime="2023-04">April 2023</time></p>
         <h3>Automatic attendance system based on face recognition</h3>
       </header>
-      <p>Built a prototype attendance workflow using Python and OpenCV-based face recognition. The work included implementation, team coordination, and system testing; no accuracy or deployment result is claimed.</p>
+      <p>Built a Python and OpenCV prototype for face-based attendance, coordinating implementation and testing with a project team.</p>
     </article>
 
     <article class="research-item">
@@ -84,9 +85,9 @@ image: /assets/images/social-card.png
         <p class="project-meta">Earlier course project &middot; Team lead &middot; <time datetime="2023-10">October 2023</time> - <time datetime="2024-05">May 2024</time></p>
         <h3>Predictive modelling for student performance</h3>
       </header>
-      <p>Explored student-outcome prediction with data-mining methods and examined variables including parental education and test preparation. No causal or performance claim is presented.</p>
+      <p>Applied data-mining methods to explore student performance and factors such as parental education and test preparation.</p>
     </article>
   </div>
 </section>
 
-<p><a href="{{ '/portfolio/#selected-work' | relative_url }}">View selected work and technical capabilities</a></p>
+<p><a href="{{ '/portfolio/#selected-work' | relative_url }}">See my projects and skills</a></p>

@@ -1,6 +1,6 @@
 # Site identity
 title: Tran Quoc Dang
-description: Master's student and engineer working on network measurement, packet analysis, and machine-learning-based intrusion detection.
+description: Personal portfolio of Tran Quoc Dang, graduate student and software engineer.
 url: https://collide0412.github.io
 baseurl: ""
 lang: en
@@ -10,7 +10,7 @@ timezone: Asia/Seoul
 author:
   name: Tran Quoc Dang
   url: https://github.com/collide0412
-email: collide0412@gmail.com
+email: quocdangtran.work@gmail.com
 github_username: collide0412
 linkedin_username: collide0412
 social_image: /assets/images/social-card.png

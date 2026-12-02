@@ -1,15 +1,15 @@
-# Tran Quoc Dang — portfolio
+# Tran Quoc Dang — Portfolio
 
-Personal portfolio and research profile for network systems, network security, packet analysis, and applied machine learning.
+Personal website built with Jekyll and deployed on GitHub Pages.
 
 ## Stack
 
 - Jekyll and Liquid for static generation
-- Custom Sass with a small token-based design system
+- Sass for site styling
 - Vanilla JavaScript for the mobile menu and theme preference
 - GitHub Actions and GitHub Pages for deployment
 
-The site deliberately stays serverless: contact uses direct email and professional-profile links, and recurring project content lives in `_data/projects.yml`.
+Project details live in `_data/projects.yml`. English pages are at the site root; Vietnamese pages are under `/vi/`.
 
 ## Local development
 
@@ -30,22 +30,20 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 ## Content map
 
-- `index.md`: homepage overview
-- `research.md`: research directions and earlier work
-- `_layouts/portfolio.html`: detailed education, experience, skills, and project profile
+- `index.md` and `vi/index.md`: English and Vietnamese homepages
+- `research.md` and `vi/research.md`: publications and research projects
+- `_layouts/portfolio.html` and `vi/portfolio.md`: education, experience, skills, and projects
 - `_data/projects.yml`: structured project and research entries
 - `_posts/`: writing
-- `_sass/main.scss`: design system and responsive styles
+- `_sass/main.scss`: site styling and responsive layouts
 
-## Cloudflare Web Analytics
+## Analytics
 
-This site is deployed on GitHub Pages and is not proxied through Cloudflare, so Web Analytics uses Cloudflare's official JavaScript beacon. The site has been registered in Cloudflare Web Analytics and the site-specific token is configured in `_config.yml`; the beacon is enabled after this repository version is deployed.
-
-The beacon records standard page views by URL, so the article at `/blog/life-in-korea-november-2026/` is distinct from the homepage and other posts. Cloudflare Web Analytics does not provide custom reading-completion or scroll-depth events through this integration; this site does not add unsupported tracking.
+Cloudflare Web Analytics records page views through its JavaScript beacon.
 
 ## Deployment
 
-GitHub Pages builds and deploys the `master` branch through its managed Pages workflow. The checked-in `.github/workflows/jekyll.yml` runs the same official Jekyll builder as a read-only check on pushes and pull requests; it does not deploy or write to another branch.
+GitHub Pages builds and deploys the `master` branch. The `.github/workflows/jekyll.yml` workflow checks Jekyll builds on pushes and pull requests.
 
 ## License
 

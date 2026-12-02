@@ -4,7 +4,7 @@ layout: default
 <section class="blog-shell" aria-labelledby="blog-title">
   <div class="site-container">
     <header class="blog-header">
-      <p class="eyebrow">Writing</p>
+      <p class="eyebrow">{% if page.lang == 'vi' %}Ghi chép{% else %}Journal{% endif %}</p>
       <h1 id="blog-title">{{ page.title }}</h1>
       {% if page.description %}<p>{{ page.description }}</p>{% endif %}
     </header>
@@ -14,7 +14,7 @@ layout: default
           {% include blog-card.html %}
         {% endfor %}
       {% else %}
-        <p>No articles are published yet.</p>
+        <p>{% if page.lang == 'vi' %}Chưa có bài viết nào.{% else %}No articles are published yet.{% endif %}</p>
       {% endif %}
     </div>
   </div>

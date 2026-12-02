@@ -1,23 +1,39 @@
+{% assign current_language = page.lang | default: 'en' %}
+{% if current_language == 'vi' %}
+  {% assign home_url = '/vi/' %}
+  {% assign research_url = '/vi/research/' %}
+  {% assign profile_url = '/vi/portfolio/' %}
+  {% assign writing_url = '/vi/blog/' %}
+{% else %}
+  {% assign home_url = '/' %}
+  {% assign research_url = '/research/' %}
+  {% assign profile_url = '/portfolio/' %}
+  {% assign writing_url = '/blog/' %}
+{% endif %}
 <footer class="site-footer">
   <div class="site-container">
     <div class="footer-grid">
       <div>
         <p class="footer-title">Tran Quoc Dang</p>
-        <p class="footer-copy">Network systems, packet analysis, and machine learning for network security.</p>
+        {% if current_language == 'vi' %}
+        <p class="footer-copy">Học viên cao học tại Đại học Quốc gia Chungbuk.</p>
+        {% else %}
+        <p class="footer-copy">Graduate student at Chungbuk National University.</p>
+        {% endif %}
       </div>
-      <nav aria-label="Footer navigation">
-        <p class="footer-label">Explore</p>
+      <nav aria-label="{% if current_language == 'vi' %}Điều hướng cuối trang{% else %}Footer navigation{% endif %}">
+        <p class="footer-label">{% if current_language == 'vi' %}Khám phá{% else %}Explore{% endif %}</p>
         <ul class="footer-links">
-          <li><a href="{{ '/#work' | relative_url }}">Selected work</a></li>
-          <li><a href="{{ '/research/' | relative_url }}">Research</a></li>
-          <li><a href="{{ '/portfolio/' | relative_url }}">Full profile</a></li>
-          <li><a href="{{ '/blog/' | relative_url }}">Writing</a></li>
+          <li><a href="{{ home_url | append: '#work' | relative_url }}">{% if current_language == 'vi' %}Dự án tiêu biểu{% else %}Selected work{% endif %}</a></li>
+          <li><a href="{{ research_url | relative_url }}">{% if current_language == 'vi' %}Nghiên cứu{% else %}Research{% endif %}</a></li>
+          <li><a href="{{ profile_url | relative_url }}">{% if current_language == 'vi' %}Hồ sơ{% else %}Profile{% endif %}</a></li>
+          <li><a href="{{ writing_url | relative_url }}">{% if current_language == 'vi' %}Bài viết{% else %}Writing{% endif %}</a></li>
         </ul>
       </nav>
       <div>
-        <p class="footer-label">Connect</p>
+        <p class="footer-label">{% if current_language == 'vi' %}Kết nối{% else %}Connect{% endif %}</p>
         <ul class="footer-links">
-          <li><a href="mailto:{{ site.email }}">Email</a></li>
+          <li><a href="mailto:{{ site.email }}">Email: {{ site.email }}</a></li>
           <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></li>
         </ul>
@@ -25,8 +41,8 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; {{ "now" | date: "%Y" }} Tran Quoc Dang.</p>
-      {% if site.cloudflare_web_analytics_token != "" %}<p>Privacy-conscious analytics by Cloudflare Web Analytics.</p>{% endif %}
-      <a href="#top">Back to top ↑</a>
+      {% if site.cloudflare_web_analytics_token != "" %}<p>{% if current_language == 'vi' %}Phân tích truy cập qua Cloudflare Web Analytics.{% else %}Site analytics by Cloudflare Web Analytics.{% endif %}</p>{% endif %}
+      <a href="#top">{% if current_language == 'vi' %}Lên đầu trang ↑{% else %}Back to top ↑{% endif %}</a>
     </div>
   </div>
 </footer>

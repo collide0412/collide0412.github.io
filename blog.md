@@ -1,7 +1,9 @@
 ---
 layout: blog
 title: Writing
-description: Occasional notes on research methods, network systems, and portfolio updates.
+lang: en
+translation_url: /vi/blog/
+description: Notes and articles.
 permalink: /blog/
 image: /assets/images/social-card.png
 ---

@@ -1,7 +1,9 @@
 ---
 layout: home
-title: Home
-description: Tran Quoc Dang is a master's student and engineer working on network measurement, packet analysis, and machine-learning-based intrusion detection.
+title: Portfolio
+lang: en
+translation_url: /vi/
+description: Personal portfolio of Tran Quoc Dang, a master's student at Chungbuk National University.
 permalink: /
 image: /assets/images/social-card.png
 ---
@@ -9,14 +11,14 @@ image: /assets/images/social-card.png
 <section class="hero-section" aria-labelledby="hero-title">
   <div class="site-container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Network systems · Security · Applied ML</p>
+      <p class="eyebrow">Personal portfolio</p>
       <h1 id="hero-title">Tran Quoc Dang</h1>
       <p class="hero-role">Master's student in Information and Communication Engineering</p>
-      <p class="hero-summary">I work on network measurement, packet analysis, and machine-learning-based intrusion detection. My approach combines systems implementation with reproducible empirical evaluation.</p>
+      <p class="hero-summary">I am a master's student at Chungbuk National University. My work focuses on network measurement, packet analysis, and machine-learning methods for intrusion detection.</p>
       <div class="hero-actions">
-        <a class="button-link button-link-primary" href="#work">View selected work</a>
-        <a class="button-link button-link-secondary" href="{{ '/research/' | relative_url }}">Explore research</a>
-        <a class="button-link button-link-secondary" href="#web-projects">Web projects</a>
+        <a class="button-link button-link-primary" href="#work">Selected work</a>
+        <a class="button-link button-link-secondary" href="{{ '/research/' | relative_url }}">Research</a>
+        <a class="button-link button-link-secondary" href="#web-projects">Projects</a>
       </div>
       <ul class="profile-links" aria-label="Professional links">
         <li><a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a></li>
@@ -27,7 +29,7 @@ image: /assets/images/social-card.png
     </div>
 
     <aside class="focus-panel" aria-labelledby="focus-title">
-      <p class="panel-label" id="focus-title">Current focus</p>
+      <p class="panel-label" id="focus-title">Current work</p>
       <ul class="focus-list">
         <li>
           <span class="focus-index" aria-hidden="true">01</span>
@@ -60,9 +62,9 @@ image: /assets/images/social-card.png
     <div class="section-heading">
       <div>
         <p class="eyebrow">Web applications</p>
-        <h2 id="web-projects-title">Featured projects</h2>
+        <h2 id="web-projects-title">Projects</h2>
       </div>
-      <p>A startup demo that earned an encouragement award at Job Fair 2026.</p>
+      <p>A web project I contributed to.</p>
     </div>
 
     {% assign web_projects = site.data.projects | where_exp: "project", "project.live_url" %}
@@ -82,7 +84,7 @@ image: /assets/images/social-card.png
           {% endfor %}
         </ul>
         {% endif %}
-        <a class="button-link button-link-primary" href="{{ project.live_url | relative_url }}">Visit {{ project.title }} <span aria-hidden="true">↗</span></a>
+        <a class="button-link button-link-primary" href="{{ project.live_url | relative_url }}">View project <span aria-hidden="true">↗</span></a>
       </article>
       {% endfor %}
     </div>
@@ -93,10 +95,10 @@ image: /assets/images/social-card.png
   <div class="site-container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Selected work</p>
-        <h2 id="work-title">Engineering and research in context</h2>
+        <p class="eyebrow">Projects</p>
+        <h2 id="work-title">Selected work</h2>
       </div>
-      <p>Work is labeled by status; no unpublished result is presented as a completed finding.</p>
+      <p>Research and engineering projects.</p>
     </div>
 
     {% assign featured_projects = site.data.projects | where: "featured", true %}
@@ -133,11 +135,11 @@ image: /assets/images/social-card.png
   <div class="site-container two-column">
     <div>
       <p class="eyebrow">About</p>
-      <h2 id="about-title">Systems implementation meets empirical evaluation</h2>
+      <h2 id="about-title">About me</h2>
     </div>
     <div class="prose-stack">
-      <p>I am a master's student in South Korea with an undergraduate background in Informatics and Computer Engineering. My current work connects network systems, cybersecurity, and applied machine learning.</p>
-      <p>I am interested in both building practical tools and testing them through controlled, reproducible experiments. That includes packet processing, Linux networking, data pipelines, and evaluation methods for intrusion-detection models.</p>
+      <p>I am studying Information and Communication Engineering at Chungbuk National University. Before that, I studied Informatics and Computer Engineering at VNU International School.</p>
+      <p>My current work includes network traffic analysis, intrusion-detection experiments, and tools for processing packet captures.</p>
     </div>
   </div>
 </section>
@@ -146,8 +148,8 @@ image: /assets/images/social-card.png
   <div class="site-container">
     <div class="section-heading compact-heading">
       <div>
-        <p class="eyebrow">Technical capabilities</p>
-        <h2 id="capabilities-title">Tools organized by the work they support</h2>
+        <p class="eyebrow">Technical areas</p>
+        <h2 id="capabilities-title">Technical skills</h2>
       </div>
     </div>
     <div class="capability-grid">
@@ -174,7 +176,7 @@ image: /assets/images/social-card.png
         <p class="eyebrow">Background</p>
         <h2 id="background-title">Research, industry, and education</h2>
       </div>
-      <p>A concise overview; the profile page contains the supporting detail.</p>
+      <p>Where I have studied and worked.</p>
     </div>
     <div class="background-grid">
       <div>
@@ -216,8 +218,8 @@ image: /assets/images/social-card.png
   <div class="site-container contact-grid">
     <div>
       <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Discuss research or engineering work</h2>
-      <p>For research collaboration, technical projects, or graduate opportunities, email is the most direct way to reach me.</p>
+      <h2 id="contact-title">Get in touch</h2>
+      <p>For work or collaboration inquiries, email is the best way to reach me.</p>
     </div>
     <div class="contact-actions">
       <a class="button-link button-link-primary" href="mailto:{{ site.email }}">Email Tran Quoc Dang</a>
